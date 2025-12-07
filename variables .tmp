@@ -1,0 +1,27 @@
+variable "region" {
+  default = "us-east-1"
+}
+
+variable "instance_type" {
+  default = "t3.micro"
+}
+variable "ami_id" {
+  description = "Ubuntu AMI ID"
+  default     = "place AMI id here"
+}
+
+variable "key_name" {
+  description = "EC2 Key Pair name"
+  default     = "place your key name here"
+}
+
+
+variable "app_port" {
+  default = 80 // HTTP port
+}
+
+variable "operator_email" {
+  description = "Email address to receive ASG notifications"
+  type        = string
+  default     = "place your email here"
+}
