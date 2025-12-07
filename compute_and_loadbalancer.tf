@@ -20,7 +20,7 @@ resource "aws_lb_target_group" "app_tg" {
 
   health_check {
     path                = "/"
-    interval            = 30
+    interval            = 60
     timeout             = 5
     healthy_threshold   = 2
     unhealthy_threshold = 2
@@ -34,7 +34,7 @@ resource "aws_lb" "app_alb" {
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb_sg.id]
-  subnets            = data.aws_subnets.default.ids
+  subnets            = data.aws_subnets.filtered.ids
 }
 
 
@@ -55,7 +55,7 @@ resource "aws_autoscaling_group" "app_asg" {
   max_size            = 3
   min_size            = 1
   desired_capacity    = 2
-  vpc_zone_identifier = data.aws_subnets.default.ids
+  vpc_zone_identifier = data.aws_subnets.filtered.ids
   health_check_type   = "EC2"
 
   launch_template {

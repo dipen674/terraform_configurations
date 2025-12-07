@@ -3,13 +3,17 @@ data "aws_vpc" "default" {
 }
 
 
-data "aws_subnets" "default" {
+data "aws_subnets" "filtered" {
   filter {
     name   = "vpc-id"
     values = [data.aws_vpc.default.id]
   }
-}
 
+  filter {
+    name   = "availability-zone"
+    values = local.target_azs 
+  }
+}
 
 resource "aws_security_group" "alb_sg" {
   name        = "alb-sg"
@@ -48,7 +52,7 @@ resource "aws_security_group" "ec2_sg" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["27.34.67.77/32"]
+    cidr_blocks = ["27.34.67.49/32"]
   }
 
   egress {

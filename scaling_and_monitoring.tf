@@ -9,6 +9,9 @@ resource "aws_sns_topic_subscription" "email_sub" {
   endpoint  = var.operator_email
 }
 
+locals {
+  target_azs = ["us-east-1a", "us-east-1b"] 
+}
 
 resource "aws_sns_topic_policy" "asg_sns_policy" {
   arn = aws_sns_topic.asg_updates.arn

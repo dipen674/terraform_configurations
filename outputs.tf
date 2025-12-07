@@ -3,9 +3,8 @@ output "vpc_details" {
 }
 
 output "subnet_ids" {
-  value = data.aws_subnets.default.ids
+  value = data.aws_subnets.filtered.ids
 }
-
 
 output "alb_dns_name_and_url" {
   value = "ALB DNS (${aws_lb.app_alb.name}): ${aws_lb.app_alb.dns_name}"
